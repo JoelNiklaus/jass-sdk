@@ -1,0 +1,44 @@
+{
+  "properties": {
+    "action": {
+      "description": "one of the request's legal_actions",
+      "title": "Action",
+      "type": "string"
+    },
+    "info": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "optional bot log, at most 4 KB as JSON",
+      "title": "Info"
+    },
+    "trace": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "optional long log, e.g. an LLM's reasoning and reply text; kept in the private records only, never published; at most 1 MB as UTF-8 JSON (longer strings lose their start, the response still counts)",
+      "title": "Trace"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "title": "ActResponse",
+  "type": "object"
+}

@@ -1,0 +1,253 @@
+{
+  "$defs": {
+    "CurrentTrick": {
+      "properties": {
+        "cards": {
+          "description": "cards already played, in play order",
+          "items": {
+            "description": "jass-kit card code, e.g. DA, H10, C6",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Cards",
+          "type": "array"
+        },
+        "leader": {
+          "description": "absolute seat: N=0, E=1, S=2, W=3",
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Leader",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "leader",
+        "cards"
+      ],
+      "title": "CurrentTrick",
+      "type": "object"
+    },
+    "Points": {
+      "properties": {
+        "other_team": {
+          "maximum": 157,
+          "minimum": 0,
+          "title": "Other Team",
+          "type": "integer"
+        },
+        "team_of_seat": {
+          "maximum": 157,
+          "minimum": 0,
+          "title": "Team Of Seat",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "team_of_seat",
+        "other_team"
+      ],
+      "title": "Points",
+      "type": "object"
+    },
+    "Trick": {
+      "properties": {
+        "cards": {
+          "description": "in play order, from the leader",
+          "items": {
+            "description": "jass-kit card code, e.g. DA, H10, C6",
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Cards",
+          "type": "array"
+        },
+        "leader": {
+          "description": "absolute seat: N=0, E=1, S=2, W=3",
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Leader",
+          "type": "integer"
+        },
+        "points": {
+          "maximum": 157,
+          "minimum": 0,
+          "title": "Points",
+          "type": "integer"
+        },
+        "winner": {
+          "description": "absolute seat: N=0, E=1, S=2, W=3",
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Winner",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "leader",
+        "cards",
+        "winner",
+        "points"
+      ],
+      "title": "Trick",
+      "type": "object"
+    }
+  },
+  "description": "One decision. Everything the seat may see; no session state is needed.",
+  "properties": {
+    "current_trick": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CurrentTrick"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "dealer": {
+      "description": "absolute seat: N=0, E=1, S=2, W=3",
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Dealer",
+      "type": "integer"
+    },
+    "decision": {
+      "enum": [
+        "trump",
+        "card"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "declarer": {
+      "anyOf": [
+        {
+          "description": "absolute seat: N=0, E=1, S=2, W=3",
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "seat that declared trump; null during the trump phase",
+      "title": "Declarer"
+    },
+    "forehand": {
+      "description": "the seat after the dealer; chooses trump or pushes, leads trick 1",
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Forehand",
+      "type": "integer"
+    },
+    "game_token": {
+      "description": "opaque; differs per seat and per orientation of a duplicate deal",
+      "title": "Game Token",
+      "type": "string"
+    },
+    "hand": {
+      "items": {
+        "description": "jass-kit card code, e.g. DA, H10, C6",
+        "type": "string"
+      },
+      "maxItems": 9,
+      "title": "Hand",
+      "type": "array"
+    },
+    "legal_actions": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Legal Actions",
+      "type": "array"
+    },
+    "points": {
+      "$ref": "#/$defs/Points"
+    },
+    "protocol": {
+      "default": "jass-arena/1",
+      "title": "Protocol",
+      "type": "string"
+    },
+    "pushed": {
+      "default": false,
+      "title": "Pushed",
+      "type": "boolean"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "rng_seed": {
+      "exclusiveMaximum": 9223372036854775808,
+      "minimum": 0,
+      "title": "Rng Seed",
+      "type": "integer"
+    },
+    "ruleset": {
+      "default": "schieber-dup/1",
+      "title": "Ruleset",
+      "type": "string"
+    },
+    "seat": {
+      "description": "absolute seat: N=0, E=1, S=2, W=3",
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Seat",
+      "type": "integer"
+    },
+    "time_budget_ms": {
+      "description": "the real per-decision limit enforced by the runner",
+      "exclusiveMinimum": 0,
+      "title": "Time Budget Ms",
+      "type": "integer"
+    },
+    "tricks": {
+      "items": {
+        "$ref": "#/$defs/Trick"
+      },
+      "maxItems": 9,
+      "title": "Tricks",
+      "type": "array"
+    },
+    "trump": {
+      "anyOf": [
+        {
+          "enum": [
+            "D",
+            "H",
+            "S",
+            "C",
+            "OBE",
+            "UNE"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trump"
+    }
+  },
+  "required": [
+    "request_id",
+    "game_token",
+    "decision",
+    "seat",
+    "dealer",
+    "forehand",
+    "hand",
+    "legal_actions",
+    "time_budget_ms",
+    "rng_seed"
+  ],
+  "title": "ActRequest",
+  "type": "object"
+}

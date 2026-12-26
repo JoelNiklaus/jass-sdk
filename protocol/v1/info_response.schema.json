@@ -1,0 +1,52 @@
+{
+  "properties": {
+    "deterministic": {
+      "default": false,
+      "description": "same request (incl. rng_seed) -> same action",
+      "title": "Deterministic",
+      "type": "boolean"
+    },
+    "max_concurrency": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "requests this endpoint answers at once without slowing down; the runner never sends more (absent: 1)",
+      "title": "Max Concurrency"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "protocols": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Protocols",
+      "type": "array"
+    },
+    "rulesets": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rulesets",
+      "type": "array"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "version"
+  ],
+  "title": "InfoResponse",
+  "type": "object"
+}
