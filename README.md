@@ -14,6 +14,9 @@ ranked by team points per deal out of 157.
 To enter a bot, start from the [starter bot](https://github.com/JoelNiklaus/jass-bot-starter) (standard library
 only, with a local referee) and submit it on the [Submit](https://joelniklaus-jass-leaderboard.hf.space/submit) page.
 
+For Rust, [jass-bot-kit](https://github.com/JoelNiklaus/jass-bot-kit) serves the same `jass-arena/1` protocol.
+Use `jass-sdk check http://localhost:8080` against either implementation.
+
 ## Install
 
 ```bash
@@ -87,3 +90,5 @@ the same files are in [`protocol/v1`](protocol/v1).
 ## Licence
 
 MIT (see [LICENSE](LICENSE)).
+
+[Changelog](CHANGELOG.md) · [Citation](CITATION.cff)

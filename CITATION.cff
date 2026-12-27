@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "jass-sdk: Python SDK for the Jass Leaderboard"
+type: software
+authors:
+  - family-names: Niklaus
+    given-names: Joel
+repository-code: "https://github.com/JoelNiklaus/jass-sdk"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-27"
